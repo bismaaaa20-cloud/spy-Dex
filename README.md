@@ -1,99 +1,127 @@
-# USE — Unified Spy Explorer
+# USE — Universal Studio Explorer
 
-**Version:** 1.0.0  
-**File:** `USE.lua`  
-**Runtime:** Roblox `LocalScript`; `getgenv()` is optional.
+**Version:** 2.0.0  
+**File:** \`USE.lua\`  
+**Runtime:** Standard Roblox \`LocalScript\`  
+**Target:** Mobile-first, with responsive PC/laptop layout
 
-USE combines a lightweight, read-only object Explorer with a Remote inventory in one movable UI.
+USE is a game-agnostic, read-only developer inspection panel for Roblox experiences that you own or are authorized to test. It is designed to run through Roblox's normal LocalScript execution model. "Universal" means it can inspect different experiences within the limits of objects replicated to the local client; it does **not** mean universal executor or exploit compatibility.
 
 ## Features
 
-### Explorer
-- Browse selected client-visible services.
-- Search by object name, class, or full path.
-- Select an Instance and inspect a safe, read-only property list.
-- Bounded traversal: at most 600 displayed nodes and depth 9 per refresh.
-- Manual refresh; no continuous full-tree scanning.
+### 1. Explorer
+- Browse a curated set of client-visible Roblox services.
+- Search instances by name, class, or full path.
+- Select an instance and inspect a safe property allowlist.
+- View instance attributes when available.
+- Cache each service tree between searches; a manual refresh rebuilds the cache.
+- Bound traversal to 800 nodes and depth 10.
+- Limit visible rows to 180 to avoid excessive UI creation.
 
-### Remote Spy tab
-- Lists client-visible `RemoteEvent`, `RemoteFunction`, and `UnreliableRemoteEvent` instances found under ReplicatedStorage, ReplicatedFirst, Workspace, and Players.
-- Search remote names, classes, and paths.
-- Displays the selected remote's path and class.
-- Includes an opt-in manual metadata logger for code you own.
+### 2. Remote Catalog
+- Inventory visible \`RemoteEvent\`, \`RemoteFunction\`, and \`UnreliableRemoteEvent\` objects.
+- Search by name, class, and path.
+- Scan only selected replicated roots: ReplicatedStorage, ReplicatedFirst, Workspace, and Players.
+- Bound each scan to 3,000 visited instances.
+- Display metadata only; this is not a live call monitor.
 
-**Important:** The Remote Spy tab is a remote *inventory*, not an automatic call interceptor. It does not hook executor metamethods, inspect argument payloads, fire remotes, invoke remotes, or bypass game permissions. The manual logger records only the remote path, class, direction label, and time; it does not record arguments.
+### 3. Manual Audit Log
+- Stores up to 100 explicit developer-created metadata records.
+- Records time, remote name, class, path, and a direction label.
+- Does not record arguments, payloads, or return values.
+- Does not observe unrelated scripts automatically.
+
+To add an audit entry from another LocalScript in an experience you own, fire the provided BindableEvent immediately before your own remote operation:
+
+\`\`\`lua
+local Players = game:GetService("Players")
+local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
+local useGui = playerGui:WaitForChild("USE_UniversalInspector")
+local auditEvent = useGui:WaitForChild("USE_AuditRemote")
+
+-- Add metadata for an operation your own code is about to perform.
+auditEvent:Fire(MyRemoteEvent, "Client -> Server")
+
+-- Your own authorized game code continues here.
+MyRemoteEvent:FireServer("example")
+\`\`\`
+
+For a RemoteFunction, instrument your own call in the same way immediately before your own \`InvokeServer()\`. The audit logger intentionally does not capture arguments.
+
+### 4. Runtime Diagnostics
+- Touch, keyboard, mouse, and gamepad capability flags.
+- Viewport dimensions and detected input layout.
+- Character, Humanoid, and root-part availability.
+- StreamingEnabled state and visible player count.
+- Current scan limits and cached inventory counts.
+- Explicitly reports that executor-specific APIs are not used.
+
+The diagnostics panel does not claim to measure available device RAM. Standard client scripts do not provide a dependable cross-device free-RAM figure.
+
+### 5. Mobile and desktop UI
+- Touch-friendly controls and draggable title bar.
+- Automatically switches to stacked panes on narrow screens.
+- Uses a side-by-side layout on wider screens.
+- Minimize, restore, close, search, manual refresh, and clear audit history.
+- Search uses a short debounce to avoid rebuilding the interface on every keystroke.
 
 ## Install in Roblox Studio
 
-1. Open a Roblox experience that you own or are authorized to debug.
+1. Open an experience that you own or are authorized to debug.
 2. In Explorer, open **StarterPlayer → StarterPlayerScripts**.
 3. Insert a **LocalScript**.
 4. Copy the complete contents of [USE.lua](./USE.lua) into that LocalScript.
-5. Press **Play**. The USE window should appear.
+5. Press **Play** and open the USE window.
 
-The script parents its UI to the local player's `PlayerGui`, which is the standard LocalScript route. It does not require an executor.
-
-## Optional `getgenv()` support
-
-Some third-party Luau environments provide `getgenv()`; Roblox Studio does not. USE checks for it safely and falls back to `_G` when it is unavailable. The shared table is used only to prevent duplicate UI instances and expose the manual logger.
-
-The runtime state key is:
-
-```lua
-__USE_UNIFIED_EXPLORER_V1
-```
-
-To access the manual logger from another client script in the same environment:
-
-```lua
-local useState = _G.__USE_UNIFIED_EXPLORER_V1
-
-if useState and useState.TrackRemote then
-    useState.TrackRemote(MyRemoteEvent, "Client -> Server")
-end
-
-MyRemoteEvent:FireServer("example")
-```
-
-For a `RemoteFunction`, call `TrackRemote(remote, "Client -> Server")` immediately before your own `InvokeServer()` call. Add this instrumentation only to code in an experience you own or are authorized to test. The logger intentionally does not capture arguments.
-
-When using an environment that provides `getgenv()`, retrieve the same state from that environment instead of `_G`:
-
-```lua
-local env = getgenv()
-local useState = env.__USE_UNIFIED_EXPLORER_V1
-```
+The script creates its interface under the local player's \`PlayerGui\`. It does not need third-party executor APIs.
 
 ## Controls
 
-- **Explorer / Remote Spy:** switch tabs.
-- **Search:** filter the current list.
-- **Refresh:** rebuild the current list manually.
-- **Service chips:** choose an Explorer root.
-- **Minimize:** collapse the window to the USE button.
-- **X:** disconnect UI events and remove the interface.
-- **Drag the title bar:** move the window.
+- **Explorer:** inspect client-visible instances.
+- **Remote Catalog:** browse the visible remote inventory.
+- **Audit Log:** view or clear explicit manual records.
+- **Diagnostics:** inspect current client capabilities and scan limits.
+- **Search:** filter the current view.
+- **Refresh:** rebuild the current inventory or refresh diagnostics.
+- **Reset:** clear the current search.
+- **Clear Log:** remove manual audit records.
+- **Minimize / USE:** collapse or restore the panel.
+- **X:** disconnect tracked UI events and remove the interface.
+- **Drag title bar:** move the panel.
 
-## Performance notes
+## Performance limits
 
-- No Heartbeat/RenderStepped polling.
-- No automatic repeated full-game scans.
-- Explorer traversal is capped at 600 nodes per refresh and depth 9.
-- Remote inventory scan is capped at 3,000 visited nodes per refresh.
-- Manual metadata history is capped at 100 entries.
-- The UI uses standard Roblox Instances and UserInputService.
+| Area | Limit / behavior |
+|---|---|
+| Explorer traversal | 800 instances per service, maximum depth 10 |
+| Remote inventory | 3,000 visited instances per scan |
+| Rendered list | 180 rows |
+| Manual audit history | 100 records |
+| Search | 150 ms debounce |
+| Tree scans | Cached until manual refresh or service change |
+| Background polling | None |
 
-## Known limitations
+## Compatibility and safety boundaries
 
-- The client can inspect only objects replicated and available to that client. With StreamingEnabled, distant Workspace objects may not currently exist on the client.
-- Some services or properties may not be available in every runtime; property reads are protected with `pcall`.
-- The remote inventory cannot show server-only objects.
-- The manual logger is opt-in instrumentation. It is not a hook and does not automatically observe existing remote calls.
-- This first version has not yet been tested in a live Roblox session. Verify it in Studio before using it in a published experience.
+- Uses standard Roblox client APIs and a LocalScript.
+- Works only with instances replicated and available to the local client.
+- Does not promise executor compatibility, including Delta.
+- Does not use \`getgenv\`, executor injection, metatable hooks, \`hookfunction\`, \`getnamecallmethod\`, or raw metatable access.
+- Does not intercept remote calls, inspect remote arguments, call remotes, change game state, or bypass permissions.
+- It is intended for development and debugging in experiences you own or are authorized to test.
+
+## Known limitations / test status
+
+- StreamingEnabled can make distant Workspace objects unavailable on the client.
+- Server-only instances cannot be inspected from a LocalScript.
+- Some service contents differ by experience and replication context.
+- This version has been written to the repository but has **not** been executed in Roblox Studio or validated in a live session. Test it in a private Studio test place before relying on it.
 
 ## Official Roblox references
 
 - [LocalScript](https://create.roblox.com/docs/reference/engine/classes/LocalScript)
+- [PlayerGui](https://create.roblox.com/docs/reference/engine/classes/PlayerGui)
 - [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance)
+- [BindableEvent](https://create.roblox.com/docs/reference/engine/classes/BindableEvent)
 - [RemoteEvent](https://create.roblox.com/docs/reference/engine/classes/RemoteEvent)
 - [Remote events and callbacks](https://create.roblox.com/docs/scripting/events/remote)
