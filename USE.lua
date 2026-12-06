@@ -825,7 +825,7 @@ local function recordManualAudit(remote, direction)
         table.remove(State.Logs)
     end
 
-    if State.CurrentTab == "Audit Log" then
+    if State.CurrentTab == "Audit Log" and renderAuditLog then
         State.SelectedLog = State.Logs[1]
         renderAuditLog()
     end
