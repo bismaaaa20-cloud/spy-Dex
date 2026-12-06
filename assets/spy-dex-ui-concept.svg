@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#070b18"/><stop offset=".55" stop-color="#111a36"/><stop offset="1" stop-color="#080b1a"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2b8cff"/><stop offset="1" stop-color="#5e42ff"/></linearGradient>
+ <linearGradient id="violet" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#6244ff"/><stop offset="1" stop-color="#a34dff"/></linearGradient>
+ <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#17213b"/><stop offset="1" stop-color="#0d1428"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+ <style>
+  text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#ecf3ff}
+  .muted{fill:#91a3c8}.small{font-size:12px}.tiny{font-size:10px}.label{font-size:14px}.strong{font-weight:700}.title{font-size:30px;font-weight:800;letter-spacing:1px}
+  .panel{fill:url(#panel);stroke:#2a3b66;stroke-width:1}.card{fill:#111b33;stroke:#2a3c68;stroke-width:1}
+  .line{stroke:#243455;stroke-width:1}.selected{fill:#1b3f7b;stroke:#347dff;stroke-width:1}
+ </style>
+</defs>
+<rect width="1600" height="1000" fill="url(#bg)"/>
+<circle cx="1230" cy="100" r="290" fill="#354dff" opacity=".14" filter="url(#shadow)"/>
+<circle cx="180" cy="850" r="260" fill="#00caff" opacity=".09" filter="url(#shadow)"/>
+<path d="M0 180L470 0h220L0 360zM1170 1000l430-310v170l-190 140z" fill="#263fff" opacity=".08"/>
+<!-- Brand header -->
+<g transform="translate(48 38)">
+ <path d="M42 0L78 20v42L42 83 6 62V20z" fill="none" stroke="#19c9ff" stroke-width="6"/>
+ <circle cx="39" cy="39" r="16" fill="none" stroke="#66a2ff" stroke-width="6"/>
+ <path d="M51 51l18 18" stroke="#8d6cff" stroke-width="7" stroke-linecap="round"/>
+ <text x="100" y="42" class="title">SPY-DEX</text>
+ <text x="102" y="68" class="label muted">EXPLORE  •  INSPECT  •  ANALYZE</text>
+</g>
+<text x="760" y="55" class="label muted">A unified developer inspection toolkit for Roblox</text>
+<g transform="translate(1200 28)">
+ <rect width="150" height="42" rx="12" fill="#162342" stroke="#314b86"/>
+ <text x="75" y="26" text-anchor="middle" class="small">PC / LAPTOP</text>
+ <rect x="164" width="150" height="42" rx="12" fill="#162342" stroke="#314b86"/>
+ <text x="239" y="26" text-anchor="middle" class="small">ANDROID / HP</text>
+</g>
+<!-- Desktop glow and frame -->
+<rect x="30" y="125" width="1100" height="790" rx="24" fill="#277dff" opacity=".12" filter="url(#glow)"/>
+<rect x="28" y="120" width="1104" height="790" rx="22" fill="#080f22" stroke="#468cff" stroke-width="2"/>
+<rect x="32" y="124" width="1096" height="46" rx="18" fill="#172341"/>
+<path d="M32 153h1096" stroke="#2d477c"/>
+<g transform="translate(52 135)">
+ <circle cx="12" cy="12" r="10" fill="url(#blue)"/>
+ <path d="M17 17l7 7" stroke="#dff5ff" stroke-width="3" stroke-linecap="round"/>
+ <text x="38" y="18" class="label strong">SPY-DEX</text><text x="123" y="18" class="small muted">v3 concept</text>
+</g>
+<g transform="translate(1010 135)" fill="none" stroke="#9bb5e8" stroke-width="2"><path d="M0 12h18M9 3v18"/><rect x="35" y="3" width="16" height="16" rx="2"/><path d="M68 4l16 16m0-16L68 20"/></g>
+<!-- Desktop sidebar -->
+<rect x="44" y="182" width="184" height="712" rx="14" class="card"/>
+<g transform="translate(61 205)">
+ <rect x="0" y="0" width="150" height="46" rx="10" fill="url(#blue)"/>
+ <text x="18" y="29" class="label strong">⌂  Explorer</text>
+ <text x="16" y="94" class="label">◉  Remote Catalog</text>
+ <text x="16" y="150" class="label">▤  Audit Log</text>
+ <text x="16" y="206" class="label">▥  Diagnostics</text>
+ <line x1="0" y1="244" x2="150" y2="244" class="line"/>
+ <text x="2" y="275" class="small muted strong">QUICK TOOLS</text>
+ <text x="8" y="312" class="small">⌕  Search all</text>
+ <text x="8" y="348" class="small">↻  Refresh</text>
+ <text x="8" y="384" class="small">▣  Clear history</text>
+ <rect x="0" y="440" width="150" height="66" rx="10" fill="#102c32" stroke="#1f9c95"/>
+ <circle cx="19" cy="463" r="7" fill="#16dfb0"/>
+ <text x="34" y="465" class="small strong" fill="#64f1cb">LOCAL CLIENT</text>
+ <text x="34" y="486" class="tiny muted">Standard Studio APIs</text>
+</g>
+<!-- Desktop top search -->
+<rect x="246" y="188" width="565" height="45" rx="11" fill="#0b1328" stroke="#31456f"/>
+<circle cx="269" cy="210" r="7" fill="none" stroke="#91baff" stroke-width="2"/>
+<path d="M274 215l7 7" stroke="#91baff" stroke-width="2"/>
+<text x="291" y="215" class="label muted">Search instance… (Name / Class / Path)</text>
+<rect x="823" y="188" width="104" height="45" rx="10" fill="#1b2d54" stroke="#37599d"/>
+<text x="875" y="216" text-anchor="middle" class="small">↻ Refresh</text>
+<rect x="938" y="188" width="95" height="45" rx="10" fill="#1b2d54" stroke="#37599d"/>
+<text x="985" y="216" text-anchor="middle" class="small">Clear</text>
+<rect x="1044" y="188" width="65" height="45" rx="10" fill="#241d4d" stroke="#5942ab"/>
+<text x="1077" y="216" text-anchor="middle" class="label">⚙</text>
+<!-- Explorer pane -->
+<rect x="246" y="247" width="385" height="452" rx="12" class="card"/>
+<rect x="246" y="247" width="385" height="44" rx="12" fill="#17294d"/>
+<text x="264" y="274" class="label strong">▣  Explorer</text>
+<g class="small">
+ <rect x="260" y="303" width="355" height="32" rx="7" class="selected"/>
+ <text x="276" y="324" class="small strong">⌄  ◉  Workspace</text>
+ <text x="302" y="356">├  ◻  Camera</text>
+ <text x="302" y="387">├  ◈  Terrain</text>
+ <text x="302" y="418">├  ⚙  SpawnLocation</text>
+ <text x="302" y="449">└  ◇  Baseplate</text>
+ <text x="276" y="483">⌄  ◉  Players</text>
+ <text x="276" y="515">⌄  ▣  ReplicatedStorage</text>
+ <text x="302" y="546">├  ▤  Remotes</text>
+ <text x="302" y="577">├  ▣  Modules</text>
+ <text x="302" y="608">└  ▧  Assets</text>
+ <text x="276" y="644">⌄  ▣  StarterGui</text>
+ <text x="302" y="675">└  ▣  ScreenGui</text>
+</g>
+<!-- Properties pane -->
+<rect x="645" y="247" width="464" height="452" rx="12" class="card"/>
+<rect x="645" y="247" width="464" height="44" rx="12" fill="#17294d"/>
+<rect x="660" y="255" width="140" height="28" rx="8" fill="url(#blue)"/>
+<text x="730" y="274" text-anchor="middle" class="small strong">▤ Properties</text>
+<text x="829" y="274" class="small muted">▦ Attributes</text>
+<g class="small">
+ <text x="666" y="325" class="muted">Name</text><text x="850" y="325">Workspace</text><line x1="660" y1="337" x2="1094" y2="337" class="line"/>
+ <text x="666" y="365" class="muted">ClassName</text><text x="850" y="365">Workspace</text><line x1="660" y1="377" x2="1094" y2="377" class="line"/>
+ <text x="666" y="405" class="muted">Parent</text><text x="850" y="405">game</text><line x1="660" y1="417" x2="1094" y2="417" class="line"/>
+ <text x="666" y="445" class="muted">CurrentCamera</text><text x="850" y="445">Camera</text><line x1="660" y1="457" x2="1094" y2="457" class="line"/>
+ <text x="666" y="485" class="muted">StreamingEnabled</text><text x="850" y="485" fill="#67eac9">Available</text><line x1="660" y1="497" x2="1094" y2="497" class="line"/>
+ <text x="666" y="525" class="muted">ChildCount</text><text x="850" y="525">4 visible</text><line x1="660" y1="537" x2="1094" y2="537" class="line"/>
+ <text x="666" y="565" class="muted">Attributes</text><text x="850" y="565">0</text>
+</g>
+<rect x="660" y="598" width="125" height="38" rx="8" fill="#1a2b4f" stroke="#35538d"/><text x="722" y="622" text-anchor="middle" class="small">Copy Path</text>
+<rect x="795" y="598" width="135" height="38" rx="8" fill="#1a2b4f" stroke="#35538d"/><text x="862" y="622" text-anchor="middle" class="small">Copy Details</text>
+<!-- Bottom area -->
+<rect x="246" y="713" width="515" height="181" rx="12" class="card"/>
+<text x="265" y="742" class="label strong">▤  Audit Log</text><text x="689" y="742" class="small" fill="#a58aff">View all →</text>
+<g class="small">
+ <text x="266" y="775" class="muted">TIME</text><text x="390" y="775" class="muted">TYPE</text><text x="480" y="775" class="muted">ENTRY</text>
+ <line x1="260" y1="785" x2="746" y2="785" class="line"/>
+ <circle cx="271" cy="810" r="5" fill="#42a4ff"/><text x="286" y="814">14:32:17</text><text x="390" y="814" fill="#65c6ff">INFO</text><text x="480" y="814">Inspector ready</text>
+ <circle cx="271" cy="842" r="5" fill="#1cddb2"/><text x="286" y="846">14:32:16</text><text x="390" y="846" fill="#65e4c1">SAFE</text><text x="480" y="846">Manual entry added</text>
+ <circle cx="271" cy="874" r="5" fill="#42a4ff"/><text x="286" y="878">14:32:15</text><text x="390" y="878" fill="#65c6ff">INFO</text><text x="480" y="878">Remote catalog refreshed</text>
+</g>
+<rect x="775" y="713" width="334" height="181" rx="12" class="card"/>
+<text x="794" y="742" class="label strong">▥  Diagnostics</text><text x="794" y="778" class="small muted">Input</text><text x="1020" y="778" class="small">Touch + Mouse</text>
+<text x="794" y="810" class="small muted">Viewport</text><text x="1020" y="810" class="small">Device reported</text>
+<text x="794" y="842" class="small muted">Scan budget</text><text x="1020" y="842" class="small">Within limits</text>
+<text x="794" y="874" class="small muted">Executor APIs</text><text x="1020" y="874" class="small" fill="#62e8c2">Not used</text>
+<!-- Mobile device -->
+<rect x="1171" y="120" width="400" height="790" rx="48" fill="#080c1b" stroke="#6a8fff" stroke-width="2"/>
+<rect x="1184" y="133" width="374" height="764" rx="39" fill="#0c1429" stroke="#263f70"/>
+<rect x="1332" y="145" width="80" height="12" rx="6" fill="#030610"/>
+<text x="1206" y="177" class="small">14:32</text><text x="1518" y="177" text-anchor="end" class="small muted">● ● ▰</text>
+<g transform="translate(1206 204)">
+ <path d="M21 0L40 11v22L21 44 2 33V11z" fill="none" stroke="#25bfff" stroke-width="3"/>
+ <circle cx="20" cy="21" r="8" fill="none" stroke="#76a5ff" stroke-width="3"/><path d="M27 27l9 9" stroke="#9b79ff" stroke-width="3" stroke-linecap="round"/>
+ <text x="54" y="22" class="title" font-size="23">SPY-DEX</text><text x="54" y="42" class="tiny muted">EXPLORE • INSPECT • ANALYZE</text>
+</g>
+<rect x="1204" y="266" width="334" height="38" rx="10" fill="#121e39" stroke="#304a7e"/>
+<text x="1220" y="290" class="small muted">⌕  Search name, class, path</text>
+<!-- Mobile nav -->
+<g transform="translate(1204 316)">
+ <rect width="78" height="65" rx="11" fill="url(#blue)"/><text x="39" y="27" text-anchor="middle" font-size="18">⌂</text><text x="39" y="50" text-anchor="middle" class="tiny strong">Explore</text>
+ <rect x="85" width="78" height="65" rx="11" fill="#172543" stroke="#30436d"/><text x="124" y="27" text-anchor="middle" font-size="18">◉</text><text x="124" y="50" text-anchor="middle" class="tiny">Remote</text>
+ <rect x="170" width="78" height="65" rx="11" fill="#172543" stroke="#30436d"/><text x="209" y="27" text-anchor="middle" font-size="18">▤</text><text x="209" y="50" text-anchor="middle" class="tiny">Audit</text>
+ <rect x="255" width="78" height="65" rx="11" fill="#172543" stroke="#30436d"/><text x="294" y="27" text-anchor="middle" font-size="18">▥</text><text x="294" y="50" text-anchor="middle" class="tiny">Diag</text>
+</g>
+<rect x="1204" y="396" width="334" height="170" rx="12" class="card"/>
+<text x="1220" y="424" class="small muted">SELECTED INSTANCE</text>
+<text x="1220" y="462" class="label strong">◇  Workspace</text>
+<text x="1220" y="488" class="small muted">Class: Workspace</text><text x="1220" y="511" class="small muted">Path: game.Workspace</text>
+<rect x="1218" y="526" width="144" height="28" rx="7" fill="#1b2b4e"/><text x="1290" y="545" text-anchor="middle" class="tiny">Copy Path</text>
+<rect x="1370" y="526" width="152" height="28" rx="7" fill="#1b2b4e"/><text x="1446" y="545" text-anchor="middle" class="tiny">View Properties</text>
+<g>
+ <rect x="1204" y="580" width="334" height="52" rx="10" class="card"/><text x="1220" y="612" class="label">Properties (6)</text><text x="1516" y="612" text-anchor="end" class="label muted">⌄</text>
+ <rect x="1204" y="642" width="334" height="52" rx="10" class="card"/><text x="1220" y="674" class="label">Attributes (0)</text><text x="1516" y="674" text-anchor="end" class="label muted">⌄</text>
+ <rect x="1204" y="704" width="334" height="52" rx="10" class="card"/><text x="1220" y="736" class="label">Children (4)</text><text x="1516" y="736" text-anchor="end" class="label muted">⌄</text>
+</g>
+<rect x="1204" y="766" width="334" height="91" rx="12" class="card"/>
+<text x="1220" y="791" class="small strong">QUICK ACTIONS</text>
+<g class="tiny">
+ <rect x="1218" y="804" width="70" height="41" rx="7" fill="#1b2b4e"/><text x="1253" y="830" text-anchor="middle">Search</text>
+ <rect x="1296" y="804" width="70" height="41" rx="7" fill="#1b2b4e"/><text x="1331" y="830" text-anchor="middle">Refresh</text>
+ <rect x="1374" y="804" width="70" height="41" rx="7" fill="#1b2b4e"/><text x="1409" y="830" text-anchor="middle">Clear</text>
+ <rect x="1452" y="804" width="70" height="41" rx="7" fill="#1b2b4e"/><text x="1487" y="830" text-anchor="middle">Minimize</text>
+</g>
+<rect x="1342" y="879" width="78" height="5" rx="3" fill="#ecf3ff" opacity=".8"/>
+<!-- Footer -->
+<text x="46" y="955" class="small muted">SPY-DEX • ORIGINAL UI CONCEPT • DEVELOPER INSPECTION • READ-ONLY</text>
+<g transform="translate(790 936)">
+ <circle cx="8" cy="8" r="7" fill="#25c7ff"/><text x="24" y="13" class="small">Mobile first</text>
+ <circle cx="140" cy="8" r="7" fill="#a36cff"/><text x="156" y="13" class="small">Responsive</text>
+ <circle cx="270" cy="8" r="7" fill="#31e3b6"/><text x="286" y="13" class="small">Safe &amp; read-only</text>
+</g>
+</svg>
