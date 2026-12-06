@@ -573,6 +573,20 @@ local function showInstanceDetails(instance, mode)
     end
 end
 
+local function addListMessage(text)
+    return create("TextLabel", {
+        Size = UDim2.new(1, -4, 0, 52),
+        BackgroundTransparency = 1,
+        Font = Enum.Font.Gotham,
+        Text = text,
+        TextColor3 = COLORS.Muted,
+        TextSize = 9,
+        TextWrapped = true,
+        TextXAlignment = Enum.TextXAlignment.Center,
+        TextYAlignment = Enum.TextYAlignment.Center,
+    }, objectList)
+end
+
 local function collectTree(rootInstance, maxNodes, maxDepth)
     local output = {}
     local stack = {}
@@ -673,7 +687,7 @@ local function renderExplorer()
     end
 
     if shown == 0 then
-        addDetail(query == "" and "This service has no visible children." or "No matching objects.", COLORS.Muted, 42)
+        addListMessage(query == "" and "This service has no visible children." or "No matching objects.")
     end
 
     footer.Text = "Explorer: " .. State.SelectedService .. "  |  Showing " .. shown .. " / " .. #nodes .. " nodes (cap 600)"
@@ -751,7 +765,7 @@ local function renderRemotes()
     end
 
     if shown == 0 then
-        addDetail(query == "" and "No replicated remotes found in the scanned roots." or "No matching remotes.", COLORS.Muted, 48)
+        addListMessage(query == "" and "No replicated remotes found in the scanned roots." or "No matching remotes.")
     end
 
     footer.Text = "Remote inventory: " .. shown .. "  |  Read-only  |  No call interception"
