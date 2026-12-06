@@ -13,7 +13,7 @@ USE is a game-agnostic, read-only developer inspection panel for Roblox experien
 
 ![SPY-DEX original desktop and mobile UI concept](./assets/spy-dex-ui-concept.svg)
 
-This original artwork is a design reference only, not a screenshot of a running build. See [SIMPLESY_FEATURE_AUDIT.md](./SIMPLESY_FEATURE_AUDIT.md) for the feature comparison and [PROMPT.md](./PROMPT.md) for the implementation prompt.
+This original artwork is a design reference only, not a screenshot of a running build. See [SIMPLESPY_FEATURE_AUDIT.md](./SIMPLESPY_FEATURE_AUDIT.md) for the feature comparison and [PROMPT.md](./PROMPT.md) for the implementation prompt.
 
 ## Features
 
