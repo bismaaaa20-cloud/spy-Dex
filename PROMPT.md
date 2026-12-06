@@ -13,7 +13,7 @@ Bertindak sebagai senior Roblox Luau engineer, UI/UX engineer, mobile-performanc
 1. `USE.lua` — implementasi saat ini.
 2. `README.md` — fitur, instalasi, batasan, dan status pengujian.
 3. `SIMPLESY_FEATURE_AUDIT.md` — audit fitur SimpleSpy V3 dan pemetaan aman ke SPY-DEX.
-4. `assets/spy-dex-ui-concept.webp` — referensi visual konsep, bukan screenshot aplikasi yang sudah berjalan.
+4. `assets/spy-dex-ui-concept.svg` — referensi visual konsep, bukan screenshot aplikasi yang sudah berjalan.
 
 Repositori SimpleSpy V3 asli: https://github.com/78n/SimpleSpy  
 Repositori tersebut telah diarsipkan. Gunakan hanya sebagai referensi perilaku tingkat tinggi dan daftar fitur. **Jangan menyalin kode, logo, aset, atau mekanisme exploit-nya.** Buat implementasi dan visual SPY-DEX yang orisinal.
@@ -89,7 +89,7 @@ Gantikan Function Info, Get Script, dan Decompile milik SimpleSpy dengan fitur y
 
 ## UI/UX — standar desain tinggi
 
-Gunakan gambar `assets/spy-dex-ui-concept.webp` sebagai referensi visual, bukan sebagai tampilan yang harus disalin pixel-per-pixel.
+Gunakan gambar `assets/spy-dex-ui-concept.svg` sebagai referensi visual, bukan sebagai tampilan yang harus disalin pixel-per-pixel.
 
 Arah visual:
 - Nama produk: **SPY-DEX**.
