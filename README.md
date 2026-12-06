@@ -1,4 +1,4 @@
-# USE — Universal Studio Explorer
+# SPY-DEX — Universal Studio Explorer (USE)
 
 **Version:** 2.0.0  
 **File:** \`USE.lua\`  
@@ -6,6 +6,14 @@
 **Target:** Mobile-first, with responsive PC/laptop layout
 
 USE is a game-agnostic, read-only developer inspection panel for Roblox experiences that you own or are authorized to test. It is designed to run through Roblox's normal LocalScript execution model. "Universal" means it can inspect different experiences within the limits of objects replicated to the local client; it does **not** mean universal executor or exploit compatibility.
+
+**SPY-DEX is the project identity; USE v2.0.0 is the current LocalScript implementation.** The SimpleSpy-inspired feature parity plan is documented separately and is not yet implemented in the runtime script.
+
+## SPY-DEX UI concept
+
+![SPY-DEX original desktop and mobile UI concept](./assets/spy-dex-ui-concept.svg)
+
+This original artwork is a design reference only, not a screenshot of a running build. See [SIMPLESY_FEATURE_AUDIT.md](./SIMPLESY_FEATURE_AUDIT.md) for the feature comparison and [PROMPT.md](./PROMPT.md) for the implementation prompt.
 
 ## Features
 
