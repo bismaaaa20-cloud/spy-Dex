@@ -12,7 +12,7 @@ Bertindak sebagai senior Roblox Luau engineer, UI/UX engineer, mobile-performanc
 
 1. `USE.lua` — implementasi saat ini.
 2. `README.md` — fitur, instalasi, batasan, dan status pengujian.
-3. `SIMPLESY_FEATURE_AUDIT.md` — audit fitur SimpleSpy V3 dan pemetaan aman ke SPY-DEX.
+3. `SIMPLESPY_FEATURE_AUDIT.md` — audit fitur SimpleSpy V3 dan pemetaan aman ke SPY-DEX.
 4. `assets/spy-dex-ui-concept.svg` — referensi visual konsep, bukan screenshot aplikasi yang sudah berjalan.
 
 Repositori SimpleSpy V3 asli: https://github.com/78n/SimpleSpy  
