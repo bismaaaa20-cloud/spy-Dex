@@ -799,6 +799,8 @@ local function renderRemoteCatalog()
     end
 end
 
+local renderAuditLog
+
 local function recordManualAudit(remote, direction)
     if typeof(remote) ~= "Instance" then
         return false
@@ -858,7 +860,7 @@ local function addAuditRow(entry, index)
     end)
 end
 
-function renderAuditLog()
+renderAuditLog = function()
     clearRows(objectList)
     local query = string.lower(searchBox.Text)
     local shown = 0
