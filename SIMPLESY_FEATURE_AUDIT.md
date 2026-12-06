@@ -104,7 +104,7 @@ The existing README states that USE v2 has not yet been executed in Roblox Studi
 
 ## 5. UI direction
 
-Use the original SPY-DEX concept artwork at `assets/spy-dex-ui-concept.webp` as visual direction:
+Use the original SPY-DEX concept artwork at `assets/spy-dex-ui-concept.svg` as visual direction:
 - Original SPY-DEX identity; do not copy SimpleSpy artwork or branding.
 - Dark navy foundation, electric blue primary accent, violet secondary accent, cyan status details.
 - Clear Explorer, Remote Catalog, Audit Log, and Diagnostics navigation.
