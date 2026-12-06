@@ -588,7 +588,7 @@ local function collectTree(rootInstance, maxNodes, maxDepth)
         return string.lower(a.Name) < string.lower(b.Name)
     end)
 
-    for index = #children, 1, -1 do
+    for index = math.min(#children, maxNodes), 1, -1 do
         table.insert(stack, {Object = children[index], Depth = 0})
     end
 
@@ -606,7 +606,8 @@ local function collectTree(rootInstance, maxNodes, maxDepth)
                     return string.lower(a.Name) < string.lower(b.Name)
                 end)
 
-                for index = #descendants, 1, -1 do
+                local available = math.max(0, maxNodes - #output - #stack)
+                for index = math.min(#descendants, available), 1, -1 do
                     table.insert(stack, {
                         Object = descendants[index],
                         Depth = item.Depth + 1,
@@ -626,7 +627,7 @@ local function addObjectButton(instance, depth, mode)
 
     local button = create("TextButton", {
         Size = UDim2.new(1, -3, 0, 29),
-        BackgroundColor3 = instance == State.SelectedInstance or instance == State.SelectedRemote
+        BackgroundColor3 = (instance == State.SelectedInstance or instance == State.SelectedRemote)
             and COLORS.RowSelected or COLORS.Row,
         BorderSizePixel = 0,
         Font = Enum.Font.Gotham,
@@ -711,6 +712,9 @@ local function scanRemotes()
                 end)
                 if childOk then
                     for _, child in ipairs(children) do
+                        if #stack >= maxScanned then
+                            break
+                        end
                         table.insert(stack, child)
                     end
                 end
