@@ -1,96 +1,194 @@
-# Prompt Pengembangan USE
+# PROMPT IMPLEMENTASI — SPY-DEX / USE v3
 
-Salin prompt ini ke AI coding assistant untuk melanjutkan proyek.
+Gunakan prompt ini pada AI coding assistant yang memiliki akses ke seluruh repository `bismaaaa20-cloud/spy-Dex`.
 
----
+## Peran
 
-Bertindaklah sebagai senior Roblox Luau engineer dan reviewer kualitas perangkat lunak. Lanjutkan proyek **USE — Universal Studio Explorer** dari file \`USE.lua\` dan \`README.md\` dalam repositori ini.
+Bertindak sebagai senior Roblox Luau engineer, UI/UX engineer, mobile-performance engineer, dan reviewer keamanan. Tugasmu adalah mengembangkan proyek USE yang ada menjadi **SPY-DEX**, toolkit Explorer + Remote Catalog + audit/debugging untuk developer Roblox yang memiliki experience tersebut atau mendapat izin tertulis untuk mengujinya.
 
-## Tujuan produk
+**Jangan mulai dengan menulis ulang semuanya.** Baca seluruh file, pahami arsitektur dan perilaku saat ini, lalu buat rencana migrasi yang mempertahankan semua fungsi USE yang masih benar.
 
-Kembangkan USE menjadi toolkit inspeksi dan diagnostik Roblox yang game-agnostic untuk developer yang memiliki pengalaman tersebut atau mendapat izin untuk mengujinya. Universal berarti dapat dipakai lintas-experience melalui API Roblox standar dan hanya menampilkan data yang direplikasi ke klien. Jangan menyebut atau menjanjikan kompatibilitas universal dengan executor.
+## Referensi yang wajib dibaca
 
-Prioritas perangkat:
-1. Android/HP: kontrol sentuh, UI responsif, penggunaan memori rendah, sedikit pembuatan Instance UI.
-2. PC/laptop: dukungan mouse dan keyboard, layout dua panel pada layar lebar.
-3. Perangkat lain: gunakan deteksi kemampuan standar, jangan mengasumsikan jenis perangkat dari nama executor.
+1. `USE.lua` — implementasi saat ini.
+2. `README.md` — fitur, instalasi, batasan, dan status pengujian.
+3. `SIMPLESY_FEATURE_AUDIT.md` — audit fitur SimpleSpy V3 dan pemetaan aman ke SPY-DEX.
+4. `assets/spy-dex-ui-concept.webp` — referensi visual konsep, bukan screenshot aplikasi yang sudah berjalan.
 
-## Fitur inti yang harus dipertahankan dan ditingkatkan
+Repositori SimpleSpy V3 asli: https://github.com/78n/SimpleSpy  
+Repositori tersebut telah diarsipkan. Gunakan hanya sebagai referensi perilaku tingkat tinggi dan daftar fitur. **Jangan menyalin kode, logo, aset, atau mekanisme exploit-nya.** Buat implementasi dan visual SPY-DEX yang orisinal.
 
-1. **Explorer**
-   - Jelajah service dan Instance yang tersedia untuk LocalScript.
-   - Pencarian nama, class, dan path.
-   - Detail properti dengan allowlist aman, atribut, serta informasi struktur.
-   - Cache yang memiliki batas dan tombol refresh untuk invalidasi.
-   - Batas jumlah node, kedalaman, serta jumlah baris UI.
+## Sasaran produk
 
-2. **Remote Catalog**
-   - Inventaris RemoteEvent, RemoteFunction, dan UnreliableRemoteEvent yang terlihat oleh klien.
-   - Pencarian dan informasi nama, class, serta path.
-   - Batas node scan dan refresh manual.
-   - Harus tetap berupa katalog baca-saja, bukan pencegat pemanggilan remote.
+Buat satu toolkit yang menggabungkan kekuatan:
+- **Explorer ala Dex:** jelajah instance, pohon objek, pencarian, properti, atribut, dan detail objek.
+- **Pengalaman inspeksi ala SimpleSpy:** daftar remote yang rapi, item terpilih, panel informasi, filter, salin referensi, riwayat audit, dan ringkasan diagnostik.
+- **SPY-DEX:** UI terpadu yang lebih modern, mudah dipakai di Android, tetap nyaman di PC/laptop, cepat, dan hemat resource.
 
-3. **Manual Audit Log**
-   - Hanya mencatat operasi yang secara eksplisit diberi instrumentasi oleh developer pada kode miliknya.
-   - Catat waktu, nama, class, path, dan label arah.
-   - Jangan merekam argumen, payload, token, cookie, atau data privat.
-   - Sediakan batas riwayat dan tombol hapus.
+Universal berarti bekerja dengan API Roblox standar pada experience yang sedang dijalankan dan hanya memperlihatkan data yang memang tersedia bagi LocalScript. Jangan menjanjikan universal executor compatibility.
 
-4. **Runtime Diagnostics**
-   - Tampilkan kemampuan input, ukuran viewport, status karakter, StreamingEnabled, jumlah pemain yang terlihat, cache, dan batas scan.
-   - Jangan mengarang angka RAM bebas atau metrik yang tidak tersedia dari API standar.
+## Pemetaan fitur yang harus diimplementasikan
 
-5. **UI dan usability**
-   - UI mobile-first, touch-friendly, dapat dipindah, minimize/restore, close.
-   - Layout bertumpuk untuk layar sempit dan dua panel untuk layar lebar.
-   - Search debounce, status yang jelas, empty state, dan error handling.
+### 1. Explorer Pro
+- Pertahankan Explorer yang sudah ada.
+- Tampilkan service dan descendant yang tersedia bagi klien.
+- Tree view dengan expand/collapse, indentasi, ikon berdasarkan class, jumlah child bila aman, dan state selected yang jelas.
+- Pencarian berdasarkan Name, ClassName, dan FullName/path.
+- Panel detail: identitas objek, class, path, parent, child count, atribut, dan property allowlist.
+- Tab Properties dan Attributes, dengan nilai panjang dipotong dan dapat dibaca penuh lewat detail.
+- Tombol Copy Name, Copy Path, dan Refresh.
+- Tangani objek yang sudah dihapus atau berubah parent ketika sedang dipilih.
+- Scan bertahap, memiliki batas node/depth, dan menunjukkan pesan ketika batas tercapai.
 
-## Arsitektur
+### 2. Remote Catalog Pro
+- Inventarisasi RemoteEvent, RemoteFunction, dan UnreliableRemoteEvent yang terlihat di root yang diizinkan.
+- Daftar remote dengan ikon class, nama, path, serta status selected.
+- Search dan filter per class/service.
+- Panel detail menampilkan class, name, path, parent, dan metadata aman.
+- Tombol Copy Remote Path dan Copy Reference.
+- Filter lokal untuk menyembunyikan item tertentu dari daftar. Filter ini hanya mengubah tampilan SPY-DEX; tidak memengaruhi remote atau jaringan game.
+- Refresh manual serta status jumlah item ditemukan dan jumlah node yang diperiksa.
+- Jangan menganggap sebuah remote dapat dipakai hanya karena terlihat di katalog.
 
-Pisahkan logika menjadi modul atau bagian yang jelas:
-- Core: state, cache, batas resource, safe property reads.
-- Explorer: pemindaian dan tampilan instance.
-- Remote Catalog: inventaris baca-saja.
-- Audit: event instrumentasi manual melalui BindableEvent.
-- Diagnostics: pembacaan kemampuan klien yang tersedia.
-- UI: komponen visual, navigasi, dan layout responsif.
+### 3. Audit Log yang transparan
+- Pertahankan mekanisme instrumentasi manual dari USE.
+- Catat hanya operasi yang secara eksplisit didaftarkan oleh developer di kode miliknya.
+- Metadata yang boleh dicatat: timestamp, nama, class, path, label arah, dan catatan singkat opsional.
+- Search/filter berdasarkan nama, class, arah, dan rentang waktu.
+- Clear all, hapus satu entri, dan copy/export laporan metadata.
+- Batas riwayat yang tegas serta agregasi tampilan untuk mengurangi spam UI.
+- Tidak boleh merekam argumen, payload, token, cookie, data privat, atau return value.
+- Jangan mengamati pemanggilan remote dari script lain secara otomatis.
 
-Jangan membuat dependensi eksternal wajib. Gunakan Luau dan API Roblox standar. Semua koneksi event harus bisa dibersihkan saat UI ditutup. Lindungi akses properti yang mungkin tidak tersedia menggunakan pcall.
+### 4. Function / Source Notes
+Gantikan Function Info, Get Script, dan Decompile milik SimpleSpy dengan fitur yang sah:
+- Panel Function Notes untuk metadata yang dimasukkan sendiri oleh developer.
+- Developer dapat mendaftarkan nama fungsi, script miliknya, tujuan, dan catatan debugging melalui API eksplisit.
+- Tampilkan sumber hanya jika developer sendiri memberi referensi yang dapat diakses secara sah.
+- Jangan membaca environment tersembunyi, constants/upvalues, atau mendekompilasi script.
 
-## Batasan keamanan wajib
+### 5. Safe Code / Report Tools
+- Copy Code menjadi Copy/Export Inspection Report.
+- Hasil ekspor berupa ringkasan metadata yang dipilih, bukan kode hasil penyadapan.
+- Sediakan template referensi Luau yang hanya mencari objek berdasarkan path/class dan memberi placeholder.
+- Jangan membuat kode yang memanggil FireServer, InvokeServer, memutar ulang request, atau mengirim argumen.
+- Jangan menyediakan tombol Run Code, remote replay, atau evaluator kode.
 
-Jangan menambahkan:
-- executor injection atau loader universal;
-- hookmetamethod, hookfunction, getnamecallmethod, getrawmetatable, atau penggantian metamethod;
-- pemantauan tersembunyi terhadap pemanggilan remote dari script lain;
-- pengambilan argumen atau payload RemoteEvent/RemoteFunction;
-- pemanggilan remote otomatis, spam, atau replay;
-- bypass permission, anti-cheat, atau kontrol server;
-- fitur cheat seperti aimbot, silent aim, ESP untuk memberi keuntungan dalam game, atau manipulasi state game pihak lain.
+### 6. Ignore / Noise Controls
+- Gantikan Exclude (i)/(n) dengan Hide Selected / Hide Same Name dan Restore Hidden.
+- Ignore list hanya untuk tampilan lokal SPY-DEX.
+- Gantikan Autoblock dengan Burst Grouping: kelompokkan entri audit yang berulang agar UI tidak penuh.
+- Burst Grouping tidak boleh mengubah, memblokir, membatalkan, atau menunda komunikasi remote.
+- Jangan implementasikan Block, Blocklist, atau fitur yang mencegat jaringan.
 
-Jika sebuah fitur memerlukan kemampuan di atas, ganti dengan diagnostik baca-saja atau instrumentasi eksplisit pada kode milik developer.
+### 7. Diagnostics
+- Pertahankan diagnostics USE.
+- Tambahkan status scan, cache size, jumlah objek terdaftar, batas resource aktif, input support, viewport, karakter, dan StreamingEnabled bila tersedia.
+- Jangan menampilkan angka RAM/FPS/ping palsu atau menganggap metrik tersedia jika API standar tidak memberikannya.
+- Bedakan jelas data aktual, data yang tidak tersedia, dan data perkiraan.
 
-## Cara kerja dan standar kualitas
+## UI/UX — standar desain tinggi
 
-Sebelum mengubah kode:
-1. Baca seluruh source dan README saat ini.
-2. Daftarkan bug yang benar-benar ditemukan dan jelaskan dampaknya.
-3. Periksa API Roblox yang dipakai terhadap dokumentasi resmi terkini.
-4. Buat rencana perubahan kecil dan terukur.
+Gunakan gambar `assets/spy-dex-ui-concept.webp` sebagai referensi visual, bukan sebagai tampilan yang harus disalin pixel-per-pixel.
 
-Saat implementasi:
-1. Pertahankan batas resource dan jangan menambahkan polling tanpa kebutuhan.
-2. Hindari membuat ulang ratusan UI Instance untuk setiap karakter pencarian.
-3. Hindari scan tak terbatas; berikan status bila batas scan tercapai.
-4. Tangani service/properti yang tidak tersedia tanpa menghentikan seluruh UI.
-5. Pastikan tombol dan kontrol benar-benar menjalankan aksinya.
-6. Jangan menghapus fitur yang sudah ada tanpa alasan teknis yang dijelaskan.
+Arah visual:
+- Nama produk: **SPY-DEX**.
+- Dark navy / near-black foundation.
+- Electric blue sebagai warna utama, violet sebagai aksen, cyan untuk status aman/aktif.
+- Panel dengan kontras jelas, border tipis, radius konsisten, spacing teratur, ikon class yang mudah dikenali.
+- Tipografi ringkas tetapi terbaca.
+- Hindari glow berlebihan, teks kecil, panel padat, dan dekorasi yang mengurangi keterbacaan.
+- Buat tab dan toolbar konsisten; gunakan empty state, loading state, selected state, error state, dan status batas scan.
 
-Setelah implementasi:
-1. Audit sintaks Luau, nama variabel, urutan deklarasi fungsi, event cleanup, dan kemungkinan race condition.
-2. Buat checklist pengujian Studio untuk HP portrait, HP landscape, PC, layanan kosong, banyak Instance, remote kosong, dan UI ditutup ketika proses berlangsung.
-3. Jalankan tes yang memang tersedia. Jangan mengaku sudah menguji di Roblox Studio jika belum dijalankan.
-4. Perbarui README dan catatan perubahan.
-5. Laporkan file yang diubah, ringkasan fitur, batasan yang masih ada, serta status tes secara jujur.
+### Android / HP — prioritas tertinggi
+- Mulai dari layar portrait sekitar 360×800 dan jangan mengasumsikan perangkat memiliki RAM/CPU besar.
+- Touch target nyaman, idealnya sekitar 40–48 px.
+- Navigasi bawah atau tab ringkas; panel detail dibuka sebagai halaman/lembar terpisah.
+- Tidak boleh memaksa dua kolom sempit pada layar kecil.
+- Hindari scrolling bersarang yang membingungkan; gunakan satu area scroll utama per panel.
+- Responsif pada portrait dan landscape, serta safe area/topbar tidak menutupi kontrol.
 
-Jangan mengklaim kompatibilitas Delta atau executor lain tanpa pengujian yang sah. Target utama adalah Roblox Studio LocalScript dan penggunaan debugging yang berizin.
+### PC / laptop
+- Layout dua atau tiga panel ketika lebar cukup.
+- Explorer di kiri, detail di kanan, panel audit/diagnostics dapat berada di bawah atau tab.
+- Mendukung mouse, keyboard navigation dasar, resize bila stabil, drag hanya dari title bar, minimize/restore, dan close.
+- Jangan membuat ukuran tetap yang merusak tampilan pada resolusi kecil.
+
+## Arsitektur dan kinerja
+
+Pisahkan tanggung jawab menjadi Core, Explorer, Remote Catalog, Audit, Diagnostics, dan UI. Bila tetap memakai satu file untuk kemudahan instalasi, gunakan section/fungsi modular yang jelas.
+
+Wajib:
+- Luau dan API Roblox standar saja; tanpa dependensi eksternal wajib.
+- Tidak ada executor API, injection, metatable hook, hidden property, exploit loader, atau HTTP loader.
+- Tidak ada background polling yang tidak perlu.
+- Cache memiliki kapasitas dan invalidasi yang jelas.
+- Scan dibatasi dan bisa dihentikan saat UI ditutup.
+- Gunakan pcall untuk property yang mungkin tidak tersedia.
+- Debounce search dan refresh.
+- Hindari membuat ratusan Instance UI baru setiap kali search berubah; gunakan reuse/virtualized rows jika sesuai.
+- Disconnect semua event connection dan hentikan task saat close.
+- Lindungi state dari objek yang dihancurkan selama scan.
+- Jangan menambah fitur dengan mengorbankan kestabilan versi USE yang sudah ada.
+
+## Keamanan — aturan mutlak
+
+Dilarang menambahkan:
+- hookmetamethod, hookfunction, getnamecallmethod, getrawmetatable, getgenv, executor file APIs, atau exploit-specific debug APIs;
+- pemantauan otomatis terhadap remote call dari script lain;
+- pengambilan argumen/payload atau return value dari remote;
+- FireServer/InvokeServer otomatis, spam, replay, atau pemanggilan remote dari UI;
+- Block/Blocklist terhadap komunikasi remote;
+- decompile, source theft, bypass permission/anti-cheat, atau kontrol server tanpa izin;
+- cheat seperti aimbot, silent aim, ESP, atau manipulasi game orang lain.
+
+Jika suatu fitur hanya dapat dibuat dengan mekanisme terlarang, jelaskan batasannya dan sediakan alternatif inspeksi yang transparan.
+
+## Alur pengerjaan wajib
+
+### Tahap 1 — Audit
+1. Baca keseluruhan file yang relevan.
+2. Buat daftar fitur yang ada, bug yang terbukti, duplikasi, dan risiko regresi.
+3. Cocokkan implementasi terhadap versi API Roblox saat ini melalui dokumentasi resmi.
+4. Jangan mengubah file sebelum audit dan rencana singkat selesai.
+
+### Tahap 2 — Implementasi
+1. Buat perubahan kecil dan terukur.
+2. Pertahankan semua fitur USE yang valid.
+3. Implementasikan Explorer Pro, Remote Catalog Pro, Audit Log, Function Notes, Safe Report Tools, Ignore/Noise Controls, Diagnostics, dan UI terpadu.
+4. Perbarui README, changelog, dan dokumentasi pemasangan.
+5. Jangan mengklaim fitur selesai jika hanya berupa tombol dekoratif atau placeholder.
+
+### Tahap 3 — Validasi
+- Audit syntax Luau dan seluruh callback.
+- Periksa nama variabel, urutan deklarasi, nil handling, cleanup, race condition, dan resource caps.
+- Uji daftar kosong, daftar besar, objek dihapus saat dipilih, scan dihentikan, refresh berulang, dan UI ditutup.
+- Buat checklist Studio untuk Android portrait/landscape serta PC.
+- Jalankan test yang memang tersedia.
+- Jangan pernah mengaku sudah diuji di Roblox Studio atau Delta bila belum benar-benar dijalankan pada lingkungan itu.
+
+## Kriteria penerimaan
+
+Implementasi dianggap selesai hanya jika:
+1. Semua tab dan kontrol menjalankan aksi yang benar.
+2. Explorer dan Remote Catalog menampilkan data yang tersedia tanpa melewati izin.
+3. Audit hanya mencatat instrumentasi eksplisit milik developer.
+4. Tidak ada mekanisme interception, remote argument capture, block, replay, decompile, atau executor API.
+5. UI nyaman di HP low-end dan PC.
+6. Batas scan, cache, row count, dan riwayat benar-benar diterapkan.
+7. Semua koneksi dibersihkan ketika panel ditutup.
+8. README dan changelog sesuai implementasi.
+9. Status pengujian ditulis jujur, termasuk yang belum diuji.
+
+## Format laporan akhir
+
+Laporkan:
+- file yang diubah;
+- fitur yang benar-benar selesai;
+- fitur SimpleSpy yang diganti beserta alasan;
+- hasil audit keamanan;
+- hasil tes yang benar-benar dijalankan;
+- bug/limitasi yang masih ada;
+- langkah pemasangan melalui Roblox Studio.
+
+**Prioritas final:** stabilitas, keamanan, keterbacaan, pengalaman Android, dan integrasi rapi antara Explorer ala Dex dengan fitur inspeksi aman yang terinspirasi SimpleSpy.
